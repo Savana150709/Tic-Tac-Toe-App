@@ -4,21 +4,34 @@ package org.example;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     static void main() {
-        class TicTacToeBoard {
+        class MoveValidationUC5 {
+            public static boolean isValidMove(char[][] board, int row, int col) {
+
+                if (row < 0 || row > 2 || col < 0 || col > 2) {
+                    return false;
+                }
+                if (board[row][col] != '-') {
+                    return false;
+                }
+
+                return true;
+            }
+
             public static void main(String[] args) {
 
-                char[][] board = new char[3][3];
-                for (int i = 0; i < 3; i++) {
-                    for (int j = 0; j < 3; j++) {
-                        board[i][j] = '-';
-                    }
-                }
-                System.out.println("Tic-Tac-Toe Board:");
-                for (int i = 0; i < 3; i++) {
-                    for (int j = 0; j < 3; j++) {
-                        System.out.print(board[i][j] + " ");
-                    }
-                    System.out.println();
+                char[][] board = {
+                        {'-', '-', '-'},
+                        {'-', 'X', '-'},
+                        {'-', '-', '-'}
+                };
+
+                int row = 1;
+                int col = 1;
+
+                if (isValidMove(board, row, col)) {
+                    System.out.println("Move is valid.");
+                } else {
+                    System.out.println("Invalid move! Try again.");
                 }
             }
         }
