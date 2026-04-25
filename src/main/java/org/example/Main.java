@@ -4,22 +4,19 @@ package org.example;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     static void main() {
-        class TicTacToeBoard {
-            public static void main(String[] args) {
-
-                char[][] board = new char[3][3];
-                for (int i = 0; i < 3; i++) {
-                    for (int j = 0; j < 3; j++) {
-                        board[i][j] = '-';
-                    }
-                }
-                System.out.println("Tic-Tac-Toe Board:");
-                for (int i = 0; i < 3; i++) {
-                    for (int j = 0; j < 3; j++) {
-                        System.out.print(board[i][j] + " ");
-                    }
-                    System.out.println();
-                }
+        class SlotToIndex {
+            public static int[] convertSlot(int slot) {
+                int index = slot-1;
+                int row=index/3;
+                int col=index%3;
+                return new int[]{row,col};
+            }
+            public static void main(String[] args){
+                int slot = 5;
+                int[] result = convertSlot(slot);
+                System.out.println("Slot: " + slot);
+                System.out.println("Row: " + result[0]);
+                System.out.println("Column: " + result[1]);
             }
         }
     }
